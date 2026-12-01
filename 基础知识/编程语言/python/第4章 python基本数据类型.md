@@ -43,13 +43,9 @@ tags: python
      * 除非另有说明，否则具有布尔结果的操作和内置函数始终返回0或False表示false，1或True表示true。 
 
 # 3 数值类型
-* int（有符号整型）
-	* long（长整型）——Python使用L来显示长整型。python3.x用int代替该类型。
+* int（有符号整型）——long（长整型），Python2使用L来显示长整型。python3.x用int代替该类型。
 * float（浮点型）——可用小数或者科学计数法
 * complex（复数）——用 a + bj，或者 complex(a,b) 表示， 复数的实部 a 和虚部 b 都是浮点型。
-
-
-
 * 数字类型是不可变，对数字类型的变量的修改将会创建一个新的对象，然后将地址赋值给原来的变量
 * 数学运算常用的函数基本都在 math 、cmath 、random模块中。
   * math 模块提供了许多对浮点数的数学运算函数。
