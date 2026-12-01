@@ -11,13 +11,9 @@ tags: python
 
 # 1 python相关网站
 * Python官网：<https://www.python.org/>
-
 * Python文档下载地址：<https://www.python.org/doc/>
-
 * Python安装包下载地址:<https://www.python.org/downloads/>
-
 * Python源码下载地址：<https://www.python.org/downloads/source/>
-
 
 # 2 安装python
 python支持很多平台，包括
@@ -145,10 +141,6 @@ $ python [opntion]  script.py   #Unix/Linux
 * PythonWin——PythonWin是Python的第一个Windows图形用户界面，是具有GUI的IDE。
 
 * Macintosh——PythonWin是Mac版本的Python的IDLE。
-
-
-
-
 
 # 5 man手册
 ## 5.1 概述
