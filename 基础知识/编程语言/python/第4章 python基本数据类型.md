@@ -73,9 +73,9 @@ tags: python
 |`pow(x, y)`|	x ** y
 |`hex（x）`|将x转为16进制
 |`oct(x)`|将x转为8进制
-##3.2 内建方法
+## 3.2 内建方法
 |实例方法| 描述|版本支持
-|--|--|
+|--|--|--|
 |`int_var.bit_length()`|返回int的二进制的位数，不包括符号和前导零：|3.1
 |`int_var.to_bytes(length, byteorder, *, signed=False)`|返回长length字节的整数，字节序为byteorder，signed补码标志|3.2
 |`float.as_integer_ratio()`|返回一对整数，其比值与浮点数相等，分母为正整数
