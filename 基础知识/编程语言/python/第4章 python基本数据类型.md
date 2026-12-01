@@ -29,7 +29,7 @@ tags: python
      * 常量:True、NotImplemented
      * 非零数字
      * 非空序列和集合
-     * 默认情况下，一个对象被认为是真的，除非它的类定义了返回False的\__bool __（）方法或者返回零的\__len __（）方法。
+     * 默认情况下，一个对象被认为是真的，除非它的类定义了返回False的`__bool__`方法或者返回零的`__len __`方法。
 
  * 测试为False：
      * 常量：None和False。
