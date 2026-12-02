@@ -1,5 +1,5 @@
 ---
-title:  第2章 python安装与环境配置
+title: 第2章python安装配置
 tags: python
 ---
 
