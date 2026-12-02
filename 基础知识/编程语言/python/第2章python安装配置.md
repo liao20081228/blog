@@ -167,17 +167,16 @@ Python 是一门解释型、交互式、面向对象的编程语言，兼具强�
 你可以运行 `pydoc` 程序，查看已安装的 Python 模块和软件包的文档。
 
 ## 命令行选项
-
 - <font color=darkcyan>-B</font >
     导入时不写入 `.pyc` 文件。另见 PYTHONDONTWRITEBYTECODE。
 
 - <font color=darkcyan>-b</font >
     对 str(bytes_instance)、str(bytearray_instance) 以及 bytes/bytearray 与 str 的比较发出警告。（<u>-bb</u>：发出错误）
 
-- <font color=darkcyan>-c</font > command
-    指定要执行的命令（见下一节）。该选项会终止选项列表，其后的选项都作为参数传给该命令。
+- <font color=darkcyan>-c</font > <u>command</u>
+    指定要执行的<u>命令</u>（见下一节）。该选项会终止选项列表，其后的选项都作为参数传给该<u>命令</u>。
 
-- <font color=darkcyan>--check-hash-based-pycs</font > mode
+- <font color=darkcyan>--check-hash-based-pycs</font > <u>mode</u>
     配置 Python 如何判定基于哈希的 `.pyc` 文件是否仍为最新。
 
 - <font color=darkcyan>-d</font >
@@ -204,8 +203,8 @@ Python 是一门解释型、交互式、面向对象的编程语言，兼具强�
 - <font color=darkcyan>-I</font >
     以隔离模式运行 Python。该模式同时隐含启用 <u>-E</u>、<u>-P</u> 和 <u>-s</u>。隔离模式下，sys.path 既不包含脚本所在目录，也不包含用户的 `site-packages` 目录；所有 PYTHON\* 环境变量同样被忽略。还可能施加更多限制，以防用户注入恶意代码。
 
-- <font color=darkcyan>-m</font > module-name
-    在 sys.path 中查找指定名称的模块，并把对应的 `.py` 文件当作脚本运行。该选项会终止选项列表，其后的选项都作为参数传给该模块。
+- <font color=darkcyan>-m</font > <u>module-name</u>
+    在 sys.path 中查找指定名称的<u>模块</u>，并把对应的 `.py` 文件当作脚本运行。该选项会终止选项列表，其后的选项都作为参数传给该<u>模块</u>。
 
 - <font color=darkcyan>-O</font >
     删除 assert 语句以及所有以 __debug__ 取值为条件的代码；编译（字节码）文件的文件名会在 `.pyc` 扩展名前加上 `.opt-1` 标记。
@@ -237,7 +236,7 @@ Python 是一门解释型、交互式、面向对象的编程语言，兼具强�
 - <font color=darkcyan>-V</font >, <font color=darkcyan>--version</font >
     打印该可执行文件的 Python 版本号并退出。指定两次时，会打印更详细的构建信息。
 
-- <font color=darkcyan>-W</font > argument
+- <font color=darkcyan>-W</font > <u>argument</u>
     警告控制。Python 的警告机制默认把警告消息输出到 sys.stderr。
 
     最简单的用法是把某个动作无条件作用于进程发出的全部警告（包括默认本会被忽略的那些）：
@@ -254,7 +253,7 @@ Python 是一门解释型、交互式、面向对象的编程语言，兼具强�
 
     动作名称可按需缩写，解释器会将其解析为对应的完整动作名。例如 <u>-Wi</u> 与 <u>-Wignore</u> 等价。
 
-    argument 的完整形式为：action:message:category:module:lineno
+    <u>argument</u> 的完整形式为：action:message:category:module:lineno
 
     各字段为空表示匹配任意值；末尾的空字段可以省略。例如 <u>-W ignore::DeprecationWarning</u> 会忽略所有 DeprecationWarning 警告。
 
@@ -272,10 +271,10 @@ Python 是一门解释型、交互式、面向对象的编程语言，兼具强�
 
     此外，警告也可通过 PYTHONWARNINGS 环境变量控制，或在 Python 程序内部借助 warnings 模块控制。例如可用 `warnings.filterwarnings()` 函数对警告消息施加正则表达式匹配。
 
-- <font color=darkcyan>-X</font > option
-    设置与实现相关的选项。可用选项如下：
+- <font color=darkcyan>-X</font > <u>option</u>
+    设置与实现相关的<u>选项</u>。可用选项如下：
 
-    - <font color=darkcyan>-X</font > cpu_count=N
+    - <font color=darkcyan>-X</font > cpu_count=<u>N</u>
         覆盖 `os.cpu_count()` 的返回值。<u>-X cpu_count=default</u> 可取消覆盖。另见 PYTHON_CPU_COUNT。
 
     - <font color=darkcyan>-X</font > dev
@@ -296,13 +295,13 @@ Python 是一门解释型、交互式、面向对象的编程语言，兼具强�
     - <font color=darkcyan>-X</font > faulthandler
         启用 faulthandler。
 
-    - <font color=darkcyan>-X</font > frozen_modules=\[on\|off\]
+    - <font color=darkcyan>-X</font > frozen_modules=\[<u>on</u>|<u>off</u>\]
         指定是否使用冻结模块。默认值为 "on"（若运行的是本地构建版本，则为 "off"）。
 
-    - <font color=darkcyan>-X</font > gil=\[0\|1\]
+    - <font color=darkcyan>-X</font > gil=\[<u>0</u>|<u>1</u>\]
         启用（1）或禁用（0）GIL。另见 PYTHON_GIL。仅在以 <u>--disable-gil</u> 配置的构建中可用。
 
-    - <font color=darkcyan>-X</font > int_max_str_digits=number
+    - <font color=darkcyan>-X</font > int_max_str_digits=<u>number</u>
         限制 int 与 str 相互转换的位数（int\<->str 转换）。这有助于在解析不可信数据时避免拒绝服务攻击。默认值为 sys.int_info.default_max_str_digits，设为 0 表示禁用。
 
     - <font color=darkcyan>-X</font > no_debug_ranges
@@ -314,17 +313,17 @@ Python 是一门解释型、交互式、面向对象的编程语言，兼具强�
     - <font color=darkcyan>-X</font > perf_jit
         支持带 DWARF 信息的 Linux perf 性能剖析器。另见 PYTHON_PERF_JIT_SUPPORT=1。
 
-    - <font color=darkcyan>-X</font > presite=MOD
+    - <font color=darkcyan>-X</font > presite=<u>MOD</u>
         在 site 之前先导入此模块。另见 PYTHON_PRESITE。此选项仅在调试构建中可用。
 
-    - <font color=darkcyan>-X</font > pycache_prefix=PATH
+    - <font color=darkcyan>-X</font > pycache_prefix=<u>PATH</u>
         允许把 `.pyc` 文件写入以指定目录为根的另一个并行目录树，而不是写入代码所在目录树。
 
     - <font color=darkcyan>-X</font > showrefcount
         在程序结束或交互式解释器每执行完一条语句时，输出总引用计数和已使用的内存块数。此功能仅在调试构建中可用。
 
     - <font color=darkcyan>-X</font > tracemalloc
-        使用 tracemalloc 模块开始跟踪 Python 的内存分配。默认情况下，每条跟踪记录的回溯中只保存最近一帧。使用 <u>-X tracemalloc=NFRAME</u> 可按 NFRAME 帧的回溯上限开始跟踪。
+        使用 tracemalloc 模块开始跟踪 Python 的内存分配。默认情况下，每条跟踪记录的回溯中只保存最近一帧。使用 <u>-X tracemalloc=<u>NFRAME</u></u> 可按 NFRAME 帧的回溯上限开始跟踪。
 
     - <font color=darkcyan>-X</font > utf8
         为操作系统接口启用 UTF-8 模式，覆盖默认的随区域设置变化的模式。<u>-X utf8=0</u> 会显式禁用 UTF-8 模式（即使它本会自动启用）。更多细节参见 PYTHONUTF8。
