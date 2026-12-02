@@ -169,46 +169,33 @@ Python 是一门解释型、交互式、面向对象的编程语言，兼具强�
 ## 命令行选项
 - <font color=darkcyan>-B</font >
     导入模块时不写入 <u>.pyc</u> 文件。另见 <u>PYTHONDONTWRITEBYTECODE</u>。
-
 - <font color=darkcyan>-b</font >
-    对 <u>str(bytes_instance)</u>、<u>str(bytearray_instance)</u> 调用，以及 <u>bytes</u>／<u>bytearray</u> 与 <u>str</u> 的比较发出警告。（<u>-bb</u>：发出错误）
-
-- <font color=darkcyan>-c</font > command
-    指定要执行的命令（见下一节）。该选项会终止选项列表，其后的选项都作为参数传给该命令。
-
-- <font color=darkcyan>--check-hash-based-pycs</font > mode
+    对 `str(bytes_instance)`、`str(bytearray_instance)` 调用，以及 <u>bytes</u>／<u>bytearray</u> 与 <u>str</u> 的比较发出警告。（<u>-bb</u>：发出错误）
+- <font color=darkcyan>-c</font > <u>command</u>
+    指定要执行的<u>命令</u>（见下一节）。该选项会终止选项列表，其后的选项都作为参数传给该<u>命令</u>。
+- <font color=darkcyan>--check-hash-based-pycs</font > <u>mode</u>
     配置 Python 如何判定基于哈希的 <u>.pyc</u> 文件是否仍为最新。
-
 - <font color=darkcyan>-d</font >
     打开解析器调试输出（仅供专家使用，是否可用取决于编译选项）。
-
 - <font color=darkcyan>-E</font >
     忽略 <u>PYTHONPATH</u>、<u>PYTHONHOME</u> 等会改变解释器行为的环境变量。
-
 - <font color=darkcyan>-h</font >, <font color=darkcyan>-?</font >, <font color=darkcyan>--help</font >
     打印解释器可执行文件的用法说明并退出。
-
 - <font color=darkcyan>--help-env</font >
     打印 Python 专有环境变量的帮助信息并退出。
-
 - <font color=darkcyan>--help-xoptions</font >
     打印与实现相关的 <u>-X</u> 选项帮助信息并退出。
-
 - <font color=darkcyan>--help-all</font >
     打印完整的用法信息并退出。
-
 - <font color=darkcyan>-i</font >
     当以脚本作为第一个参数、或使用了 <u>-c</u> 选项时，在执行完脚本或命令后进入交互模式。此模式不读取 <u>\$PYTHONSTARTUP</u> 文件。当脚本抛出异常时，可用它检查全局变量或堆栈回溯。
-
 - <font color=darkcyan>-I</font >
     以隔离模式运行 Python。该模式同时隐含启用 <u>-E</u>、<u>-P</u> 和 <u>-s</u>。隔离模式下，<u>sys.path</u> 既不包含脚本所在目录，也不包含用户的 <u>site-packages</u> 目录；所有 <u>PYTHON\*</u> 环境变量同样被忽略。还可能施加更多限制，以防用户注入恶意代码。
-
-- <font color=darkcyan>-m</font > module-name
-    在 <u>sys.path</u> 中查找指定名称的模块，并把对应的 <u>.py</u> 文件当作脚本运行。该选项会终止选项列表，其后的选项都作为参数传给该模块。
-
+- <font color=darkcyan>-m</font > <u>module-name</u>
+    在`sys.path` 中查找指定名称的模块，并把对应的 <u>.py</u> 文件当作脚本运行。该选项会终止选项列表，其后的选项都作为参数传给该模块。
 - <font color=darkcyan>-O</font >
-    删除 <u>assert</u> 语句以及所有以 <u>__debug__</u> 取值为条件的代码；编译（字节码）文件的文件名会在 <u>.pyc</u> 扩展名前加上 <u>.opt-1</u> 标记。
-
+    删除 `assert` 语句以及所有以 `__debug__` 取值为条件的代码；编译（字节码）文件的文件名会在`.pyc` 扩展名前加上 `.opt-1` 标记。
+    
 - <font color=darkcyan>-OO</font >
     在 <u>-O</u> 的基础上进一步丢弃文档字符串；编译（字节码）文件的文件名会在 <u>.pyc</u> 扩展名前加上 <u>.opt-2</u> 标记。
 
