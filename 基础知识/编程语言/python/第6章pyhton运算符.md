@@ -137,3 +137,10 @@ tags: python
 * 想判断“是不是空”，用 **`if a is None:`**
 * 想判断“开关是不是严格开启”，用 **`if a is True:`**
 * **永远不要写 `if a == True:`**
+
+
+------
+
+***<font color=blue>版权声明：</font>本文翻译自<font color=blue>《[python doc](https://docs.python.org/3/)》。</font>版本为V3.14.3，手册更新时间为2025-06。<font color=red>本文与原始文档采用相同的版权许可。</font><font color=blue>转载请注明出处！！！</font>***
+
+------
