@@ -33,12 +33,12 @@ tags: python
 
 ## 1.2 复合语句
 * `if...elif...else...`语句——条件语句，包括else语句和elif语句。
-* while...break..continue...else...语句——条件为真时执行循环语句，为假时执行else语句
-* for...in...break...continue...else...语句——用于对序列或可迭代对象执行循环，循环结束时执行else语句
-* try...expect..else...finally...语句——捕获异常
-* with语句——用上下文管理器对代码块进行包装，允许上下文管理器实现一些设置或清理操作。
-* def语句——定义函数
-* class语句——定义类
+* `while...break..continue...else...`语句——条件为真时执行循环语句，为假时执行else语句
+* `for...in...break...continue...else...`语句——用于对序列或可迭代对象执行循环，循环结束时执行else语句
+* `try...expect..else...finally...`语句——捕获异常
+* `with`语句——用上下文管理器对代码块进行包装，允许上下文管理器实现一些设置或清理操作。
+* `def`语句——定义函数
+* `class`语句——定义类
 
 # 2 条件语句
 ```python
