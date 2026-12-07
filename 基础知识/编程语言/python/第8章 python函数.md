@@ -121,8 +121,6 @@ fun1(1,arg2=2,arg3=3)
 fun2(1,2,3,arg2=2,arg3=3)
 ```
 * 定义和调用基本规则：(必选参数,默认参数,可变长参数,命名关键字参数，关键字参数)
-
-
 ```python
 #函数定义                                                                                         def fun(arg1,arg2,arg3=None,*arg4,arg5,arg6,**kw):
      "arg1，arg2是必须参数arg3是默认参数，arg4是变长位置参数，arg5和arg6是命名关键字参数，kw是变长关键字参数"
