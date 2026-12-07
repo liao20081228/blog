@@ -178,21 +178,8 @@ Python3.8 新增了一个函数形参语法 / 用来指明函数形参必须使�
 def f(a, b, /, c, d, \*, e, f):
     print(a, b, c, d, e, f)
 ```
-## 匿名函数
-Python 使用 lambda 来创建匿名函数。
 
-所谓匿名，意即不再使用 def 语句这样标准的形式定义一个函数。
-
-- lambda 只是一个表达式，函数体比 def 简单很多。
-- lambda 的主体是一个表达式，而不是一个代码块。仅仅能在 lambda 表达式中封装有限的逻辑进去。
-- lambda 函数拥有自己的命名空间，且不能访问自己参数列表之外或全局命名空间里的参数。
-- 虽然 lambda 函数看起来只能写一行，却不等同于 C 或 C++ 的内联函数，内联函数的目的是调用小函数时不占用栈内存从而减少函数调用的开销，提高代码的执行速度。
-
-lambda 函数的语法只包含一个语句，如下：
-```python
-lambda [arg1 [,arg2,.....argn]]:expression
-```
-# 4 匿名函数——lambda表达式
+# 匿名函数——lambda表达式
 ```python
 #语法
 lambda [arg1 [,arg2,.....argn]]:expression
@@ -204,7 +191,7 @@ lambda [arg1 [,arg2,.....argn]]:expression
 * Lambda函数有自己的局部命名空间，不能访问其参数列表和全局命名空间中的变量。
 * 虽然lambdas是一个单行版本的函数，但它们并不等同于C或C++中的内联语句
 
-# 5 递归
+# 递归
 * 函数可以递归——函数定义中可以调用自己
  * 可以通过递归调用来缩小问题规模，且新问题与原问题有着相同的形式。 
  * 存在一种简单情境，可以使递归在简单情境下退出。
@@ -218,12 +205,11 @@ def fun(x):
 
 # 6 嵌套定义
 
- &emsp;&emsp;**函数可以嵌套定义**：函数定义中可以嵌套定义并调用一个函数，但只限于函数内部可调用
+ 函数可以嵌套定义**：函数定义中可以嵌套定义并调用一个函数，但只限于函数内部可调用
 
----
 
-&emsp;&emsp;<font color=blue>**_版权声明_**</font>：本文参考了<font color=blue>[《菜鸟教程》](http://www.runoob.com/ "点击跳转")、[《易百教程》](https://www.yiibai.com/ "点击跳转")、[《python3 官方文档》](https://www.python.org/doc/ "点击跳转")。</font><font color=red>未经作者允许，<font color=blue>严禁用于商业出版</font>，否则追究法律责任。网络转载请注明出处，这是对原创者的起码的尊重！！！</font>
+------
 
-&emsp;&emsp;*注意：此教程基于python3.5*
+***<font color=blue>版权声明：</font>本文翻译自<font color=blue>《[python doc](https://docs.python.org/3/)》。</font>版本为V3.15，手册更新时间为2026-10。<font color=red>本文与原始文档采用相同的版权许可。</font><font color=blue>转载请注明出处！！！</font>***
 
 ------
