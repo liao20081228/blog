@@ -1,5 +1,5 @@
 ---
-title: 第7章 Python控制语句
+title: 第7章Python控制语句
 tags: python
 ---
 
