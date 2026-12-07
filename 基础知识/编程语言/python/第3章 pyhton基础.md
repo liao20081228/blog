@@ -301,6 +301,96 @@ print(f"你好 {name}, 你今年 {age} 岁。")
 | **核心目的** | 防君子不防小人 | 防止子类误覆盖 | 定义系统级别行为 |
 | **示例** | `_conn`, `_parse()` | `__token`, `__run()` | `__init__`, `__str__` |
 
+# 推导式
+
+## 1\. 列表推导式 `[ ... ]`
+
+格式：
+
+```
+[表达式 for 变量 in 可迭代对象]
+[表达式 for 变量 in 可迭代对象 if 条件]
+
+```
+
+示例：
+
+```
+nums = [1,2,3,4]
+res = [x * 2 for x in nums]
+# [2, 4, 6, 8]
+
+res = [x * 2 for x in nums if x % 2 == 0]
+# [4, 8]
+
+```
+
+等价普通 for：
+
+```
+res = []
+for x in nums:
+    if x % 2 == 0:
+        res.append(x * 2)
+
+```
+
+## 2\. 集合推导式 `{ ... }`
+
+自动去重：
+
+```
+nums = [1,2,2,3]
+s = {x % 2 for x in nums}
+print(s)  # {0, 1}
+
+```
+
+## 3\. 字典推导式 `{k:v ...}`
+
+```
+nums = [1,2,3]
+d = {x: x**2 for x in nums}
+# {1: 1, 2: 4, 3: 9}
+
+```
+
+## 4\. 生成器表达式 `( ... )`
+
+圆括号，返回迭代器，惰性求值，省内存，不是元组：
+
+```
+g = (x * 2 for x in nums)
+for item in g:
+    print(item)
+
+```
+
+## 多层循环
+
+可以嵌套 for，顺序和普通 for 一致：
+
+```
+# 普通循环
+res = []
+for i in range(2):
+    for j in range(3):
+        res.append((i,j))
+
+# 推导式
+res = [(i,j) for i in range(2) for j in range(3)]
+
+```
+
+## 要点总结
+
+*   推导式里面只能放表达式，不能放 `print`、`break` 这类语句；
+*   条件写在 `in` 后面是过滤；
+*   复杂逻辑不要硬写推导式，可读性优先；
+*   `()` 是生成器，要得到元组：`tuple(生成器)`。
+
+
+
 ------
 
 ***<font color=blue>版权声明：</font>本文翻译自<font color=blue>《[python doc](https://docs.python.org/3/)》。</font>版本为V3.14.3，手册更新时间为2025-06。<font color=red>本文与原始文档采用相同的版权许可。</font><font color=blue>转载请注明出处！！！</font>***
