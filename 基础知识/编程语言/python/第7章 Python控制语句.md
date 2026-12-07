@@ -23,7 +23,7 @@ tags: python
 * return语句——终止函数，并返回值，默认返回None
 * yield——暂时终止生成器的执行并生成一个值。
 * raise——触发异常
-* `[[from...] [.|..|modlename]] import...[as...alias]`——(从....)导入....(重名为....)
+* `[from [.|..|modlename]] import...[as...alias]`——(从....)导入....(重名为....)
 * global——标记一个变量为全局变量
 * nonlocal——标记一个局部变量不在本地命名空间中
 * exec——执行包含python语句的字符串
