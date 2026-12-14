@@ -95,13 +95,20 @@ work = timer(work)
 
 | 方法 | 触发 | 说明 | 示例 |
 | --- | --- | --- | --- |
-| `functools.wraps` | 定义时（包装那一刻） | 复制 `__name__`、`__doc__`、`__wrapped__` | `@wraps(fn)` 修饰 wrapper |
+| `functools.wraps` | 定义时（包装那一刻） | 复制 `__name__`、`__doc__`、`__wrapped__` 等元数据 | `@wraps(fn)` |
 | `functools.lru_cache` | 每次调用（命中缓存直接返回） | LRU 缓存，支持 `maxsize`、`typed` | `@lru_cache(maxsize=128)` |
 | `functools.cache` | 每次调用 | 无上限缓存，等价 `lru_cache(maxsize=None)` | `@cache` |
-| `functools.cached_property` | 首次访问属性时 | 算一次写进实例 `__dict__` | `@cached_property` 修饰方法 |
-| `functools.total_ordering` | 类创建时 | 由 `__eq__` + 一个比较方法补全其余比较 | `@total_ordering` 修饰类 |
-| `functools.singledispatch` | 每次调用 | 按第一个参数类型分派 | `@singledispatch` |
-| `functools.singledispatchmethod` | 每次调用 | 跳过 `self`，按下一个参数分派 | `@singledispatchmethod` 修饰方法 |
+| `functools.cached_property` | 首次访问属性时 | 算一次写进实例 `__dict__`，之后不再计算 | `@cached_property` |
+| `functools.total_ordering` | 类创建时 | 由 `__eq__` + 一个比较方法补全其余比较 | `@total_ordering` |
+| `functools.singledispatch` | 每次调用 | 按第一个参数类型分派到 `@fun.register` 的实现 | `@singledispatch` |
+| `functools.singledispatchmethod` | 每次调用 | 跳过 `self` / `cls`，按下一个参数分派 | `@singledispatchmethod` |
+| ⚠ `functools.cmp_to_key` | 装饰瞬间完成转换，之后每次作为 key 调用时 | 把双参比较函数转成单参 key 工厂；`@` 后原函数不能再双参调用（实测 `TypeError: K() takes at most 1 argument`）。正确写法是 `sorted(data, key=cmp_to_key(cmp))` | `@cmp_to_key`（能跑，不建议） |
+| ⚠ `functools.partial` | 装饰时绑定参数 | 裸用会把函数包成 `partial` 对象，`__name__` 变成 `None`；真正有用的是工厂形态，把参数预绑到真装饰器上 | `@partial(deco, "T")` ✔；裸 `@partial` ✗ |
+| ⚠ `functools.partialmethod` | 类创建时生成描述符 | 裸 `@partialmethod` 合法，但结果等价于普通方法，没有任何增益；带参形式不能当装饰器（`partialmethod` 对象本身不可调用，实测 `TypeError`）。常用形态仍是赋值 | `@partialmethod`（可跑）；常用 `m = partialmethod(base, 1)` |
+| ⚠ `functools.reduce` | 装饰时立即报错 | 根本不是装饰器：`@reduce` 在定义阶段就抛 `TypeError: reduce() takes at least 2 positional arguments` | `@reduce` ✗ |
+
+
+
 ## contextlib 模块
 
 
