@@ -92,8 +92,6 @@ work = timer(work)
 | `@property` | 类方法定义 | 将方法转变为**只读属性**访问 |
 | `@classmethod` | 类方法定义 | 将方法转为**类方法**，第一个参数为 `cls` |
 | `@staticmethod` | 类方法定义 | 将方法转为**静态方法**，不接收 `self` 或 `cls` |
-
-
 # functools模块
 高阶函数与可调用对象操作
 
@@ -136,8 +134,8 @@ work = timer(work)
 | `abc.abstractstaticmethod` | 子类实例化时 | 3.3 起废弃，等价 `@staticmethod` + `@abstractmethod` |
 | `abc.update_abstractmethods` | 类创建后调用时 | 重算抽象方法集；返回 `cls`，因此能当类装饰器（3.10+） |
 
-# enum 模块
-枚举
+## enum 模块
+
 
 
 | 方法 | 触发 | 说明 |
