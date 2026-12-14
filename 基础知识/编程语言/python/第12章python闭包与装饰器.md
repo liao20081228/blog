@@ -92,21 +92,16 @@ work = timer(work)
 | `staticmethod` | 通过类或实例取属性时 | 去掉 `self` / `cls` 绑定 | `@staticmethod` 修饰方法 |
 | `classmethod` | 通过类或实例取属性时 | 绑定 `cls` 而非实例 | `@classmethod` 修饰方法 |
 ## functools模块
-高阶函数与可调用对象操作
 
-| 方法                              | 触发         | 说明                                                           |
-| :-------------------------------- | :----------- | :------------------------------------------------------------- |
-| `@functools.wraps`                | 编写装饰器时 | 保留被装饰函数的元数据（如 `__name__`、`__doc__`）             |
-| `@functools.lru_cache`            | 函数定义     | 缓存函数结果，提供**最近最少使用**淘汰策略                     |
-| `@functools.cache`                | 函数定义     | `lru_cache(maxsize=None)` 的简写，无限制缓存（Python 3.9+）    |
-| `@functools.cached_property`      | 类方法定义   | 将方法转为**惰性计算**的缓存属性（Python 3.8+）                |
-| `@functools.singledispatch`       | 函数定义     | 实现**基于第一个参数类型**的单分派泛函数                       |
-| `@functools.singledispatchmethod` | 类方法定义   | `singledispatch` 的类方法版本（Python 3.8+）                   |
-| `@functools.total_ordering`       | 类定义       | 自动补全类的比较方法（`__lt__`、`__le__`、`__gt__`、`__ge__`） |
-| `@functools.cmp_to_key`           | 函数定义     | 将老式比较函数转为 `key` 函数（如 `sorted` 使用）              |
-| `@functools.partial`              | 函数定义     | 预先绑定部分参数，生成新的可调用对象                           |
-
-
+| 方法 | 触发 | 说明 | 示例 |
+| --- | --- | --- | --- |
+| `functools.wraps` | 定义时（包装那一刻） | 复制 `__name__`、`__doc__`、`__wrapped__` | `@wraps(fn)` 修饰 wrapper |
+| `functools.lru_cache` | 每次调用（命中缓存直接返回） | LRU 缓存，支持 `maxsize`、`typed` | `@lru_cache(maxsize=128)` |
+| `functools.cache` | 每次调用 | 无上限缓存，等价 `lru_cache(maxsize=None)` | `@cache` |
+| `functools.cached_property` | 首次访问属性时 | 算一次写进实例 `__dict__` | `@cached_property` 修饰方法 |
+| `functools.total_ordering` | 类创建时 | 由 `__eq__` + 一个比较方法补全其余比较 | `@total_ordering` 修饰类 |
+| `functools.singledispatch` | 每次调用 | 按第一个参数类型分派 | `@singledispatch` |
+| `functools.singledispatchmethod` | 每次调用 | 跳过 `self`，按下一个参数分派 | `@singledispatchmethod` 修饰方法 |
 ## contextlib 模块
 上下文管理器
 | 方法 | 触发 | 说明 |
