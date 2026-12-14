@@ -127,56 +127,69 @@ work = timer(work)
 
 # abc 模块
 抽象基类
-| 方法 | 触发 | 说明 |
-| :--- | :--- | :--- |
-| `@abc.abstractmethod` | 方法定义 | 声明抽象方法，子类必须实现 |
-| `@abc.ABCMeta.register` | 类定义 | 将类注册为某个抽象基类的**虚拟子类** |
 
+| 方法 | 触发 | 说明 |
+| --- | --- | --- |
+| `abc.abstractmethod` | 子类实例化时 | 未实现就 `TypeError`；需要 `ABCMeta` 元类 |
+| `abc.abstractproperty` | 子类实例化时 | 3.3 起废弃的遗留写法，等价 `@property` + `@abstractmethod` |
+| `abc.abstractclassmethod` | 子类实例化时 | 3.3 起废弃，等价 `@classmethod` + `@abstractmethod` |
+| `abc.abstractstaticmethod` | 子类实例化时 | 3.3 起废弃，等价 `@staticmethod` + `@abstractmethod` |
+| `abc.update_abstractmethods` | 类创建后调用时 | 重算抽象方法集；返回 `cls`，因此能当类装饰器（3.10+） |
 
 # enum 模块
 枚举
 
-| 方法 | 触发 | 说明 |
-| :--- | :--- | :--- |
-| `@enum.unique` | 枚举类定义 | 确保枚举成员的**值唯一**，不允许别名 |
-
-
-# atexit 模块
-退出处理器
 
 | 方法 | 触发 | 说明 |
-| :--- | :--- | :--- |
-| `@atexit.register` | 函数定义 | 注册函数在**解释器正常退出时**执行 |
+| --- | --- | --- |
+| `enum.unique` | 类创建时 | 有重复值就 `ValueError` |
+| `enum.verify` | 类创建时 | 按 `UNIQUE`、`CONTINUOUS`、`NAMED_FLAGS` 校验 |
+| `enum.member` | 类体执行时 | 强制该对象成为枚举成员 |
+| `enum.nonmember` | 类体执行时 | 强制该对象不成为枚举成员 |
+| `enum.global_enum` | 类创建时 | 让 `repr()` 用模块名而不是类名 |
+| `enum.property` | 成员属性访问时 | 类似 `property`，但计算值不会变成成员 |
 
 
 # typing 模块
 
 类型提示相关
 
-| 方法 | 触发 | 说明 |
-| :--- | :--- | :--- |
-| `@typing.overload` | 函数定义（仅用于类型检查） | 声明函数**重载签名**，不影响运行时 |
-| `@typing.final` | 类或方法定义 | 告知类型检查器该类/方法**不可被继承或覆盖** |
-| `@typing.override` | 方法定义 | 显式声明方法**覆盖了父类方法**（Python 3.12+） |
-| `@typing.no_type_check` | 函数或类定义 | 关闭对被装饰对象的**类型检查** |
-| `@typing.runtime_checkable` | Protocol 类定义 | 使 Protocol 支持**运行时 `isinstance` 检查** |
-| `@typing.no_type_check_decorator` | 装饰器定义 | 使另一个装饰器产生 `@no_type_check` 的效果（**已废弃**，Python 3.13+ 移除） |
-
-
-# asyncio 模块
-异步编程
 
 | 方法 | 触发 | 说明 |
-| :--- | :--- | :--- |
-| `@asyncio.coroutine` | 生成器函数定义 | 标记基于生成器的协程（**已废弃**，Python 3.8+ 不再推荐） |
+| --- | --- | --- |
+| `typing.overload` | 静态检查时 | 声明重载签名；运行时把 stub 注册进 registry 后丢弃，只留最后一个实现 |
+| `typing.override` | 静态检查时 | 标记 “这是重写父类方法”（3.12+） |
+| `typing.final` | 静态检查时 | 禁止继承或重写；运行时给对象打 `__final__ = True` |
+| `typing.runtime_checkable` | `isinstance` / `issubclass` 时 | 让 Protocol 支持运行时检查，只查属性是否存在 |
+| `typing.no_type_check` | 静态检查时 | 忽略该类或函数的注解，运行时原地打标记 |
+| `typing.dataclass_transform` | 静态检查时 | 让自定义的 “类 dataclass” 装饰器被类型检查器识别 |
+| `typing.disjoint_base` | 静态检查时 | **3.15 新增**（PEP 800），标记不相交基类 |
+| `typing.type_check_only` | 仅类型检查期 | 运行时**不存在**，只在 stub 里标记 “运行时不可用” 的对象 |
+| `warnings.deprecated` | 调用、实例化、建子类时 | 3.13 新增（PEP 702），发 `DeprecationWarning` 并存 `__deprecated__` |
+
+# 
+## 携程与运行时
+| 方法 | 触发 | 说明 |
+| --- | --- | --- |
+| `types.coroutine` | `await` 时 | 把生成器函数标记为基于生成器的协程 |
+| `inspect.markcoroutinefunction` | `iscoroutinefunction` 判断时 | 3.12 新增，让同步函数被识别为协程函数 |
+| `atexit.register` | 进程正常退出时 | 注册清理函数；返回 `func`，因此能当装饰器用 |
+| `threading.synchronized_iterator` | 调用时包装迭代器，迭代时加锁 | **3.15 新增**，让生成器可被多线程共享消费 |
 
 
-# 其他标准库装饰器
+# 调试与测试
 
 | 方法 | 触发 | 说明 |
-| :--- | :--- | :--- |
-| `@re.compile`（作为装饰器不常见） | — | `re.compile` 通常直接调用，但因其返回 Pattern 对象，理论上可作为装饰器使用，但**并非惯用法**。 |
-| `@warnings.deprecated` | 函数/类定义 | 标记已废弃的 API（Python 3.13+ 新增） |
+| --- | --- | --- |
+| `reprlib.recursive_repr` | 同一线程内 repr 递归进入时 | 递归层返回 `fillvalue`（默认 `'...'`），避免无限递归 |
+| `unittest.skip` | 测试执行时 | 无条件跳过 |
+| `unittest.skipIf` | 测试执行时 | 条件为真则跳过 |
+| `unittest.skipUnless` | 测试执行时 | 条件为假则跳过 |
+| `unittest.expectedFailure` | 测试执行时 | 预期失败，失败不算失败 |
+| `unittest.mock.patch` | 测试函数进入、退出时 | 进入时打补丁、退出时还原；函数或类装饰器皆可 |
+| `unittest.mock.patch.object` | 同上 | 只替换指定属性 |
+| `unittest.mock.patch.dict` | 同上 | 替换字典内容并在退出时还原 |
+| `unittest.mock.patch.multiple` | 同上 | 一次替换多个目标 |
 
 
 # 查漏补缺说明
