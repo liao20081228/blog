@@ -144,17 +144,17 @@ work = timer(work)
 
 ## typing 模块
 
-| 方法 | 触发 | 说明 |
-| --- | --- | --- |
-| `typing.overload` | 静态检查时 | 声明重载签名；运行时把 stub 注册进 registry 后丢弃，只留最后一个实现 |
-| `typing.override` | 静态检查时 | 标记 “这是重写父类方法”（3.12+） |
-| `typing.final` | 静态检查时 | 禁止继承或重写；运行时给对象打 `__final__ = True` |
-| `typing.runtime_checkable` | `isinstance` / `issubclass` 时 | 让 Protocol 支持运行时检查，只查属性是否存在 |
-| `typing.no_type_check` | 静态检查时 | 忽略该类或函数的注解，运行时原地打标记 |
-| `typing.dataclass_transform` | 静态检查时 | 让自定义的 “类 dataclass” 装饰器被类型检查器识别 |
-| `typing.disjoint_base` | 静态检查时 | **3.15 新增**（PEP 800），标记不相交基类 |
-| `typing.type_check_only` | 仅类型检查期 | 运行时**不存在**，只在 stub 里标记 “运行时不可用” 的对象 |
-| `warnings.deprecated` | 调用、实例化、建子类时 | 3.13 新增（PEP 702），发 `DeprecationWarning` 并存 `__deprecated__` |
+| 方法 | 触发 | 说明 | 示例 |
+| --- | --- | --- | --- |
+| `typing.overload` | 静态检查时 | 声明重载签名，运行时只留最后一个实现 | `@overload` 连续写多个 stub |
+| `typing.override` | 静态检查时 | 标记重写父类方法（3.12+） | `@override` 修饰方法 |
+| `typing.final` | 静态检查时 | 禁止继承或重写，运行时打 `__final__` | `@final` 修饰类或方法 |
+| `typing.runtime_checkable` | `isinstance` / `issubclass` 时 | 让 Protocol 支持运行时检查 | `@runtime_checkable` 修饰 Protocol |
+| `typing.no_type_check` | 静态检查时 | 忽略该类或函数的注解 | `@no_type_check` |
+| `typing.dataclass_transform` | 静态检查时 | 让自定义 “类 dataclass” 装饰器被识别 | `@dataclass_transform()` |
+| `typing.disjoint_base` | 静态检查时 | **3.15 新增**（PEP 800），标记不相交基类 | `@disjoint_base` 修饰类 |
+| `typing.type_check_only` | 仅类型检查期 | 运行时不存在，只用于 stub | `@type_check_only` |
+| `warnings.deprecated` | 调用、实例化、建子类时 | 3.13 新增（PEP 702），发 `DeprecationWarning` | `@deprecated("use g")` |
 
 # 
 ## 携程与运行时
