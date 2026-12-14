@@ -104,10 +104,11 @@ work = timer(work)
 | `functools.singledispatchmethod` | 每次调用 | 跳过 `self`，按下一个参数分派 | `@singledispatchmethod` 修饰方法 |
 ## contextlib 模块
 
-| 方法 | 触发 | 说明 |
-| :--- | :--- | :--- |
-| `@contextlib.contextmanager` | 生成器函数定义 | 将生成器转为**上下文管理器**，用于 `with` 语句 |
-| `@contextlib.asynccontextmanager` | 异步生成器函数定义 | `contextmanager` 的异步版本，用于 `async with`（Python 3.7+） |
+
+| 方法 | 触发 | 说明 | 示例 |
+| --- | --- | --- | --- |
+| `contextlib.contextmanager` | `with` 进入、退出时 | 生成器函数转上下文管理器；3.15 起上下文覆盖整个迭代过程 | `@contextmanager` 修饰生成器函数 |
+| `contextlib.asynccontextmanager` | `async with` 进入、退出时 | 异步版，行为同上 | `@asynccontextmanager` 修饰异步生成器 |
 
 
 ## dataclasses 模块
