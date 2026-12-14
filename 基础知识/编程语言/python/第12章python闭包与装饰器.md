@@ -188,7 +188,7 @@ work = timer(work)
 2. **常见混淆澄清**：
    - `@timeit`、`@cachetools` 等属于**第三方库**，并非标准库内置。
    - `@staticmethod`、`@classmethod`、`@property` 是**内置**，无需 `import` 即可使用。
-   - `@functools.partial`、`@functools.cmp_to_key` 严格来说返回的是可调用对象，但因其接受函数作为参数并返回函数，完全符合装饰器的定义，且官方文档也将其列为装饰器相关工具。
+   - `@functools.partial`、`@functools.cmp_to_key`、`functools.partialmethod`、`functools.reduce` 严格来说返回的是可调用对象，但因其接受函数作为参数并返回函数，完全符合装饰器的定义，且官方文档也将其列为装饰器相关工具。
 3. **Python 3.15 兼容性**：以上列表基于 Python 3.15 标准库文档整理。`@asyncio.coroutine` 和 `@typing.no_type_check_decorator` 已被移除或废弃，新代码中不应使用。`@typing.override`、`@warnings.deprecated` 等较新装饰器在 3.15 中已稳定可用。
 
 
