@@ -1,5 +1,5 @@
 ---
-title: 第12章 python闭包
+title: 第12章python闭包与装饰器
 tags: python
 ---
 
