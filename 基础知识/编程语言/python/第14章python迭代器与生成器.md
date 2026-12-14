@@ -1,5 +1,5 @@
 ---
-title: 第14章 python迭代器、生成器
+title: 第14章python迭代器与生成器
 tags: python
 ---
 
