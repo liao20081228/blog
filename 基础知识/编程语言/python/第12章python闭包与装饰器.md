@@ -103,7 +103,7 @@ work = timer(work)
 | `functools.singledispatch` | 每次调用 | 按第一个参数类型分派 | `@singledispatch` |
 | `functools.singledispatchmethod` | 每次调用 | 跳过 `self`，按下一个参数分派 | `@singledispatchmethod` 修饰方法 |
 ## contextlib 模块
-上下文管理器
+
 | 方法 | 触发 | 说明 |
 | :--- | :--- | :--- |
 | `@contextlib.contextmanager` | 生成器函数定义 | 将生成器转为**上下文管理器**，用于 `with` 语句 |
@@ -118,15 +118,14 @@ work = timer(work)
 
 
 ## abc 模块
-抽象基类
 
-| 方法 | 触发 | 说明 |
-| --- | --- | --- |
-| `abc.abstractmethod` | 子类实例化时 | 未实现就 `TypeError`；需要 `ABCMeta` 元类 |
-| `abc.abstractproperty` | 子类实例化时 | 3.3 起废弃的遗留写法，等价 `@property` + `@abstractmethod` |
-| `abc.abstractclassmethod` | 子类实例化时 | 3.3 起废弃，等价 `@classmethod` + `@abstractmethod` |
-| `abc.abstractstaticmethod` | 子类实例化时 | 3.3 起废弃，等价 `@staticmethod` + `@abstractmethod` |
-| `abc.update_abstractmethods` | 类创建后调用时 | 重算抽象方法集；返回 `cls`，因此能当类装饰器（3.10+） |
+| 方法 | 触发 | 说明 | 示例 |
+| --- | --- | --- | --- |
+| `abc.abstractmethod` | 子类实例化时 | 未实现就 `TypeError` | `@abstractmethod` 修饰方法 |
+| `abc.abstractproperty` | 子类实例化时 | 3.3 起废弃的遗留写法 | `@abstractproperty` |
+| `abc.abstractclassmethod` | 子类实例化时 | 3.3 起废弃的遗留写法 | `@abstractclassmethod` |
+| `abc.abstractstaticmethod` | 子类实例化时 | 3.3 起废弃的遗留写法 | `@abstractstaticmethod` |
+| `abc.update_abstractmethods` | 类创建后调用时 | 重算抽象方法集，返回 `cls` | `@update_abstractmethods` 修饰类 |
 
 ## enum 模块
 
