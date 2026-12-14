@@ -158,12 +158,13 @@ work = timer(work)
 
 # 
 ## 携程与运行时
-| 方法 | 触发 | 说明 |
-| --- | --- | --- |
-| `types.coroutine` | `await` 时 | 把生成器函数标记为基于生成器的协程 |
-| `inspect.markcoroutinefunction` | `iscoroutinefunction` 判断时 | 3.12 新增，让同步函数被识别为协程函数 |
-| `atexit.register` | 进程正常退出时 | 注册清理函数；返回 `func`，因此能当装饰器用 |
-| `threading.synchronized_iterator` | 调用时包装迭代器，迭代时加锁 | **3.15 新增**，让生成器可被多线程共享消费 |
+
+| 方法 | 触发 | 说明 | 示例 |
+| --- | --- | --- | --- |
+| `types.coroutine` | `await` 时 | 把生成器函数标记为基于生成器的协程 | `@coroutine` |
+| `inspect.markcoroutinefunction` | `iscoroutinefunction` 判断时 | 3.12 新增，让同步函数被识别为协程函数 | `@markcoroutinefunction` |
+| `atexit.register` | 进程正常退出时 | 注册清理函数；返回 `func` 所以能当装饰器 | `@register` |
+| `threading.synchronized_iterator` | 调用时包装，迭代时加锁 | **3.15 新增**，生成器可跨线程共享 | `@synchronized_iterator` |
 
 
 ## 调试与测试
