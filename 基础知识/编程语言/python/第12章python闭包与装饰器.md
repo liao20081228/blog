@@ -9,7 +9,7 @@ tags: python
 ***<font color=blue>版权声明：</font>本文参考了<font color=blue>《[python doc](https://docs.python.org/3/)》。</font>版本为V3.15，手册更新时间为2025-06。<font color=red>本文与原始文档采用相同的版权许可。</font><font color=blue>转载请注明出处！！！</font>***
 
 ------
-
+[TOC]
 # 1 闭包的定义
 **闭包**： 在一个外函数中定义了一个内函数，内函数里运用了外函数的临时变量，并且外函数的返回值是内函数的引用。这样就构成了一个闭包。
 
