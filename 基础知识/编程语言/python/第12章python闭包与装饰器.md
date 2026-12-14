@@ -150,10 +150,7 @@ work = timer(work)
 | `enum.property` | 成员属性访问时 | 类似 `property`，但计算值不会变成成员 |
 
 
-# typing 模块
-
-类型提示相关
-
+## typing 模块
 
 | 方法 | 触发 | 说明 |
 | --- | --- | --- |
@@ -177,7 +174,7 @@ work = timer(work)
 | `threading.synchronized_iterator` | 调用时包装迭代器，迭代时加锁 | **3.15 新增**，让生成器可被多线程共享消费 |
 
 
-# 调试与测试
+## 调试与测试
 
 | 方法 | 触发 | 说明 |
 | --- | --- | --- |
