@@ -112,10 +112,10 @@ work = timer(work)
 
 
 ## dataclasses 模块
-数据类
-| 方法 | 触发 | 说明 |
-| :--- | :--- | :--- |
-| `@dataclasses.dataclass` | 类定义 | 自动生成 `__init__`、`__repr__`、`__eq__` 等特殊方法 |
+
+| 方法 | 触发 | 说明 | 示例 |
+| --- | --- | --- | --- |
+| `dataclasses.dataclass` | 类创建时 | 生成 `__init__` / `__repr__` / `__eq__` | `@dataclass(slots=True)` 修饰类 |
 
 
 ## abc 模块
