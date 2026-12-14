@@ -132,14 +132,14 @@ work = timer(work)
 
 
 
-| 方法 | 触发 | 说明 |
-| --- | --- | --- |
-| `enum.unique` | 类创建时 | 有重复值就 `ValueError` |
-| `enum.verify` | 类创建时 | 按 `UNIQUE`、`CONTINUOUS`、`NAMED_FLAGS` 校验 |
-| `enum.member` | 类体执行时 | 强制该对象成为枚举成员 |
-| `enum.nonmember` | 类体执行时 | 强制该对象不成为枚举成员 |
-| `enum.global_enum` | 类创建时 | 让 `repr()` 用模块名而不是类名 |
-| `enum.property` | 成员属性访问时 | 类似 `property`，但计算值不会变成成员 |
+| 方法 | 触发 | 说明 | 示例 |
+| --- | --- | --- | --- |
+| `enum.unique` | 类创建时 | 有重复值就 `ValueError` | `@unique` 修饰 Enum 类 |
+| `enum.verify` | 类创建时 | 按 `UNIQUE` / `CONTINUOUS` / `NAMED_FLAGS` 校验 | `@verify(UNIQUE)` |
+| `enum.member` | 类体执行时 | 强制成为枚举成员 | `@member` 写在类体内 |
+| `enum.nonmember` | 类体执行时 | 强制不成为枚举成员 | `@nonmember` 写在类体内 |
+| `enum.global_enum` | 类创建时 | `repr()` 用模块名而非类名 | `@global_enum` 修饰 Enum 类 |
+| `enum.property` | 成员属性访问时 | 类似 `property`，计算值不变成成员 | `@property`（enum 模块内） |
 
 
 ## typing 模块
