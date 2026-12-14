@@ -169,18 +169,18 @@ work = timer(work)
 
 ## 调试与测试
 
-| 方法 | 触发 | 说明 |
-| --- | --- | --- |
-| `reprlib.recursive_repr` | 同一线程内 repr 递归进入时 | 递归层返回 `fillvalue`（默认 `'...'`），避免无限递归 |
-| `unittest.skip` | 测试执行时 | 无条件跳过 |
-| `unittest.skipIf` | 测试执行时 | 条件为真则跳过 |
-| `unittest.skipUnless` | 测试执行时 | 条件为假则跳过 |
-| `unittest.expectedFailure` | 测试执行时 | 预期失败，失败不算失败 |
-| `unittest.mock.patch` | 测试函数进入、退出时 | 进入时打补丁、退出时还原；函数或类装饰器皆可 |
-| `unittest.mock.patch.object` | 同上 | 只替换指定属性 |
-| `unittest.mock.patch.dict` | 同上 | 替换字典内容并在退出时还原 |
-| `unittest.mock.patch.multiple` | 同上 | 一次替换多个目标 |
 
+| 方法 | 触发 | 说明 | 示例 |
+| --- | --- | --- | --- |
+| `reprlib.recursive_repr` | repr 递归进入时 | 递归层返回 `fillvalue`（默认 `'...'`） | `@recursive_repr()` 修饰 `__repr__` |
+| `unittest.skip` | 测试执行时 | 无条件跳过 | `@skip("not ready")` |
+| `unittest.skipIf` | 测试执行时 | 条件为真则跳过 | `@skipIf(sys.platform == "win32", "win")` |
+| `unittest.skipUnless` | 测试执行时 | 条件为假则跳过 | `@skipUnless(has_gpu, "no gpu")` |
+| `unittest.expectedFailure` | 测试执行时 | 预期失败，失败不算失败 | `@expectedFailure` |
+| `unittest.mock.patch` | 测试函数进入、退出时 | 进入打补丁、退出还原 | `@patch("mod.attr")` |
+| `unittest.mock.patch.object` | 同上 | 只替换指定属性 | `@patch.object(Cls, "attr")` |
+| `unittest.mock.patch.dict` | 同上 | 替换字典内容并还原 | `@patch.dict(os.environ, {"K": "V"})` |
+| `unittest.mock.patch.multiple` | 同上 | 一次替换多个目标 | `@patch.multiple(Cls, a=DEFAULT)` |
 
 ## 查漏补缺说明
 
