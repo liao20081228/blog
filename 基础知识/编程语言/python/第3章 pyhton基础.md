@@ -301,46 +301,6 @@ print(f"你好 {name}, 你今年 {age} 岁。")
 | **核心目的** | 防君子不防小人 | 防止子类误覆盖 | 定义系统级别行为 |
 | **示例** | `_conn`, `_parse()` | `__token`, `__run()` | `__init__`, `__str__` |
 
-# 推导式
-格式：
-
-```python
-#列表推导式 
-[表达式 for 变量 in 可迭代对象]
-[表达式 for 变量 in 可迭代对象 if 条件]
-
-#集合推导式
-{表达式 for 变量 in 可迭代对象}
-{表达式 for 变量 in 可迭代对象 if 条件}
-
-#字典推导式
-{key: val for 变量 in 可迭代对象}
-{key: val for 变量 in 可迭代对象 if 条件}
-
-# 生成器表达式, 惰性
-(key: val for 变量 in 可迭代对象)
-(key: val for 变量 in 可迭代对象 if 条件)
-```
-
-* 推导式里面只能放表达式，不能放 `print`、`break` 这类语句；
-* if 条件写在 `in` 后面是过滤；
-* 复杂逻辑不要硬写推导式，可读性优先；
-* `()` 是生成器，要得到元组：`tuple(生成器)`。
-* 可以嵌套 for，顺序和普通 for 一致：
-
-```
-# 普通循环
-res = []
-for i in range(2):
-    for j in range(3):
-        res.append((i,j))
-
-# 推导式
-res = [(i,j) for i in range(2) for j in range(3)]
-
-```
-
-
 
 
 ------
