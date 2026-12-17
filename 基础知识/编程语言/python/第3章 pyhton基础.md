@@ -1,5 +1,5 @@
 ---
-title: 第0章 pyhton基础
+title: 第3章 pyhton基础
 tags: pyhton
 ---
 
@@ -254,19 +254,19 @@ print(isinstance(True, int)) # True (因为 bool 是 int 的子类)
 
 
 # 内置函数
-| 类别     | 函数                                                                                                                                                                                                                                                             |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 数学     | `abs()` 、`min()` 、`max()` 、`sum()` 、`pow()` 、`divmod()` 、`round()`                                                                                                                                                                                         |
-| 迭代相关 | `iter()`、 `next()` 、`sorted()` 、`all()`、 `any()`、`reversed()`、`filter()`、`map()`、`aiter()`、`anext()` 、`zip()`                                                                                                                                          |
-| 属性操作 | `hasattr()`、 `getattr()`、 `setattr()`、`delattr()`                                                                                                                                                                                                             |
-| I/O      | `input()`、`print()`、`format()`、`open()`                                                                                                                                                                                                                       |
-| 类       | `object()`、`super()` 、`issubclass()`、 `isinstance()` 、`staticmethod()`、 `classmethod()`、`property()`                                                                                                                                                       |
-| 类型转换 | `bool()` 、`ord()` 、`chr()` 、`ascii()` 、`bin()` 、`oct()` 、`hex()` 、`int()` 、`float()`、 `complex()` 、`str()` 、`list()`、 `tuple()`、 `dict()`、 `set()`、 `bytearray()`、 `bytes()`、 `frozenset()`、 `range()`、 `enumerate()`、 `compile()`、`repr()` |
-| 属性查询 | `dir()` 、`vars()` 、`locals()` 、`callable()` 、`type()`、 `id()`、 `globals()`                                                                                                                                                                                 |
-| 执行语句 | `eval()`、`exec()`                                                                                                                                                                                                                                               |
-|          | `hash()`、`len()`                                                                                                                                                                                                                                                |
-| 模块     | `__import__()`、`reload()`                                                                                                                                                                                                                                       |
-| 其他     | `help()`、`breakpoint()`、 `memoryview()`                                                                                                                                                                                                                        |
+| 类别     | 函数                                                                                                                                                                                                                                             |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 数学     | `abs()` 、`min()` 、`max()` 、`sum()` 、`pow()` 、`divmod()` 、`round()`                                                                                                                                                                         |
+| 迭代相关 | `iter()`、 `next()` 、`sorted()` 、`all()`、 `any()`、`reversed()`、`filter()`、`map()`、`aiter()`、`anext()` 、`zip()`、`enumerate()`                                                                                                           |
+| 属性操作 | `hasattr()`、 `getattr()`、 `setattr()`、`delattr()`                                                                                                                                                                                             |
+| I/O      | `input()`、`print()`、`format()`、`open()`                                                                                                                                                                                                       |
+| 类       | `object()`、`super()` 、`issubclass()`、 `isinstance()` 、`staticmethod()`、 `classmethod()`、`property()`                                                                                                                                       |
+| 类型转换 | `bool()` 、`ord()` 、`chr()` 、`ascii()` 、`bin()` 、`oct()` 、`hex()` 、`int()` 、`float()`、 `complex()` 、`str()` 、`list()`、 `tuple()`、 `dict()`、 `set()`、 `bytearray()`、 `bytes()`、 `frozenset()`、 `range()`、 `compile()`、`repr()` |
+| 属性查询 | `dir()` 、`vars()` 、`locals()` 、`callable()` 、`type()`、 `id()`、 `globals()`                                                                                                                                                                 |
+| 执行语句 | `eval()`、`exec()`                                                                                                                                                                                                                               |
+|          | `hash()`、`len()`                                                                                                                                                                                                                                |
+| 模块     | `__import__()`、`reload()`                                                                                                                                                                                                                       |
+| 其他     | `help()`、`breakpoint()`、 `memoryview()`                                                                                                                                                                                                        |
 
 
 # 字符串格式化
