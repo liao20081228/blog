@@ -119,6 +119,20 @@ def fun(x):
 函数定义中可以嵌套定义并调用一个函数，但只限于函数内部可调用
 
 # 内置函数
+| 类别     | 函数                                                                                                                                                                                                                                             |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 数学     | `abs()` 、`min()` 、`max()` 、`sum()` 、`pow()` 、`divmod()` 、`round()`                                                                                                                                                                         |
+| 迭代相关 | `iter()`、 `next()` 、`sorted()` 、`all()`、 `any()`、`reversed()`、`filter()`、`map()`、`aiter()`、`anext()` 、`zip()`、`enumerate()`                                                                                                           |
+| 属性操作 | `hasattr()`、 `getattr()`、 `setattr()`、`delattr()`                                                                                                                                                                                             |
+| I/O      | `input()`、`print()`、`format()`、`open()`                                                                                                                                                                                                       |
+| 类       | `object()`、`super()` 、`issubclass()`、 `isinstance()` 、`staticmethod()`、 `classmethod()`、`property()`                                                                                                                                       |
+| 类型转换 | `bool()` 、`ord()` 、`chr()` 、`ascii()` 、`bin()` 、`oct()` 、`hex()` 、`int()` 、`float()`、 `complex()` 、`str()` 、`list()`、 `tuple()`、 `dict()`、 `set()`、 `bytearray()`、 `bytes()`、 `frozenset()`、 `range()`、 `compile()`、`repr()` |
+| 属性查询 | `dir()` 、`vars()` 、`locals()` 、`callable()` 、`type()`、 `id()`、 `globals()`                                                                                                                                                                 |
+| 执行语句 | `eval()`、`exec()`                                                                                                                                                                                                                               |
+|          | `hash()`、`len()`                                                                                                                                                                                                                                |
+| 模块     | `__import__()`、`reload()`                                                                                                                                                                                                                       |
+| 其他     | `help()`、`breakpoint()`、 `memoryview()`                                                                                                                                                                                                        |
+
 ------
 
 ***<font color=blue>版权声明：</font>本文翻译自<font color=blue>《[python doc](https://docs.python.org/3/)》。</font>版本为V3.15，手册更新时间为2026-10。<font color=red>本文与原始文档采用相同的版权许可。</font><font color=blue>转载请注明出处！！！</font>***
