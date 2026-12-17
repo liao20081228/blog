@@ -46,7 +46,7 @@ add(y=b,x=a)
 	* 可更改类型：类似 c++ 的引用传递，如 列表，字典。如 fun（la），则是将 la 真正的传过去，修改后fun外部的la也会受影响
  
 
-# 3 参数分类
+# 参数分类
 * **必需参数**
 	* 函数定义时，不指定默认值。
 	* 调用函数时，必须给出。
@@ -114,11 +114,11 @@ def fun(x):
         return x*fun(x-1)
 ```
 
-# 6 嵌套定义
+# 嵌套定义
 
 函数定义中可以嵌套定义并调用一个函数，但只限于函数内部可调用
 
-
+# 内置函数
 ------
 
 ***<font color=blue>版权声明：</font>本文翻译自<font color=blue>《[python doc](https://docs.python.org/3/)》。</font>版本为V3.15，手册更新时间为2026-10。<font color=red>本文与原始文档采用相同的版权许可。</font><font color=blue>转载请注明出处！！！</font>***
