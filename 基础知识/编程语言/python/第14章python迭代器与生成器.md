@@ -26,7 +26,7 @@ tags: python
 {key: val for 变量 in 可迭代对象 if 条件}
 
 # 生成器表达式, 惰性
-(表达式 for 变量 in 可迭代对象])
+(表达式 for 变量 in 可迭代对象)
 (表达式 for 变量 in 可迭代对象 if 条件)
 (key: val for 变量 in 可迭代对象)
 (key: val for 变量 in 可迭代对象 if 条件)
