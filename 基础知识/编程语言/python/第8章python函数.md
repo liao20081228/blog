@@ -132,6 +132,82 @@ def fun(x):
 |          | `hash()`、`len()`                                                                                                                                                                                                                                |
 | 模块     | `__import__()`、`reload()`                                                                                                                                                                                                                       |
 | 其他     | `help()`、`breakpoint()`、 `memoryview()`                                                                                                                                                                                                        |
+## 数值计算
+
+| 函数 | 作用 | 示例或要点 |
+| --- | --- | --- |
+| `abs(x)` | 绝对值 | `abs(-3)` → `3`；复数返回模 |
+| `divmod(a, b)` | 同时求商和余数 | `divmod(7, 3)` → `(2, 1)` |
+| `pow(base, exp, mod=None)` | 幂 / 模幂 | `pow(2, 10, 1000)` → `24`；`pow(38, -1, 97)` → `23`（模逆元） |
+| `round(x, ndigits=None)` | 舍入（银行家舍入） | `round(2.5)` → `2` |
+| `sum(iterable, start=0)` | 求和 | 字符串拼接请用 `''.join()` |
+| `min(iterable, *[, key, default])` | 最小值 | `min(xs, key=len, default=None)` |
+| `max(...)` | 最大值 | 参数形式同 `min` |
+## 进制、字符与格式化
+
+| 函数 | 作用 | 示例 |
+| --- | --- | --- |
+| `bin(x)` | 二进制字符串 | `bin(10)` → `'0b1010'` |
+| `oct(x)` | 八进制字符串 | `oct(8)` → `'0o10'` |
+| `hex(x)` | 十六进制字符串 | `hex(255)` → `'0xff'` |
+| `chr(i)` | 码点转字符 | `chr(65)` → `'A'` |
+| `ord(c)` | 单字符转码点 | `ord('A')` → `65` |
+| `ascii(obj)` | 类似 `repr`，非 ASCII 转义 | `ascii('中文')` → `"'\\u4e2d\\u6587'"` |
+| `repr(obj)` | 规范可读字符串 | 调试、日志、容器显示 |
+| `format(value, spec)` | 按格式说明符格式化 | `format(3.14159, '.2f')` → `'3.14'` |
+## 迭代与序列
+
+| 函数 | 作用 | 示例或要点 |
+| --- | --- | --- |
+| `iter(obj[, sentinel])` | 取迭代器 | 两参形式反复调用 `callable` 直到返回 `sentinel` |
+| `next(it[, default])` | 取下一项 | 无 `default` 且耗尽时抛 `StopIteration` |
+| `aiter(obj)` | 取异步迭代器 | 无二参形式 |
+| `anext(it[, default])` | 取异步下一项 | 返回 awaitable |
+| `len(obj)` | 元素个数 | 调用 `__len__` |
+| `all(iterable)` | 全真返回 `True` | 空迭代为 `True` |
+| `any(iterable)` | 任一为真返回 `True` | 空迭代为 `False` |
+| `sorted(iterable, *, key=None, reverse=False)` | 返回新列表，稳定排序 | `sorted(d, key=lambda x: x[1])` |
+| `zip(*iterables, strict=False)` | 并行拉链 | `strict=True` 长度不等抛 `ValueError` |
+
+## 对象、属性与作用域
+
+| 函数 | 作用 | 示例或要点 |
+| --- | --- | --- |
+| `isinstance(obj, classinfo)` | 是否为某类或其子类实例 | 支持元组；考虑 `__instancecheck__` |
+| `issubclass(cls, classinfo)` | 是否为某类子类 | 仅接受类 |
+| `callable(obj)` | 是否可调用 | 类可调用；实例看 `__call__` |
+| `id(obj)` | 对象身份标识 | CPython 中为内存地址，生命周期内唯一 |
+| `hash(obj)` | 哈希值 | 不可变对象才有 |
+| `getattr(obj, name[, default])` | 取属性 | `getattr(x, 'y', None)` |
+| `setattr(obj, name, value)` | 设属性 | 等价 `obj.name = value` |
+| `delattr(obj, name)` | 删属性 | 等价 `del obj.name` |
+| `hasattr(obj, name)` | 是否有属性 | 内部尝试 `getattr` 并捕获 `AttributeError` |
+| `dir([obj])` | 列属性名 | 无参列当前作用域名 |
+| `vars([obj])` | 返回 `__dict__` | 无参等同 `locals()` |
+| `globals()` | 全局命名空间字典 | 模块级即 `vars(module)` |
+| `locals()` | 局部命名空间映射 | 3.13+ 在优化作用域中的语义按 PEP 667 定义 |
+## 输入输出、编译与执行
+
+| 函数 | 作用 | 示例或要点 |
+| --- | --- | --- |
+| `print(*objects, sep=' ', end='\n', file=None, flush=False)` | 输出 | `file` 默认 `sys.stdout` |
+| `input(prompt='')` | 读一行输入，返回 `str` | 去掉末尾换行 |
+| `open(file, mode='r', buffering=-1, encoding=None, ...)` | 打开文件返回文件对象 | 3.15 起文本模式默认编码为 UTF-8 |
+| `compile(source, filename, mode, flags=0, dont_inherit=False, optimize=-1, *, module=None)` | 编译为代码对象或 AST | `mode` 取 `'exec'`/`'eval'`/`'single'`；`module` 为 3.15 新增 |
+| `eval(source, /, globals=None, locals=None)` | 求值表达式 | `globals` 3.15 起可为 `frozendict`；勿用于不可信输入 |
+| `exec(source, /, globals=None, locals=None, *, closure=None)` | 执行语句，返回 `None` | `globals` 3.15 起可为 `frozendict`；勿用于不可信输入 |
+| `__import__(name, globals=None, locals=None, fromlist=(), level=0)` | `import` 语句底层入口 | 日常用 `importlib.import_module` |
+| `breakpoint(*args, **kws)` | 进入调试器 | 调用 `sys.breakpointhook()`，受 `PYTHONBREAKPOINT` 控制 |
+| `help([obj])` | 交互式帮助 | 由 `site` 模块注入，`python -S` 下不存在 |
+## 内置类型与构造器
+
+| 类别 | 构造器 |
+| --- | --- |
+| 数值 | `bool`、`int`、`float`、`complex` |
+| 文本与二进制 | `str`、`bytes`、`bytearray`、`memoryview` |
+| 容器 | `list`、`tuple`、`dict`、**`frozendict`**（3.15 新增）、`set`、`frozenset` |
+| 序列与迭代辅助 | `range`、`slice`、`enumerate`、`reversed`、`map`、`filter` |
+| 类机制与哨兵 | `object`、`type`、`super`、`property`、`classmethod`、`staticmethod`、**`sentinel`**（3.15 新增） |
 
 ------
 
