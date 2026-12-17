@@ -26,11 +26,13 @@ tags: python
 {key: val for 变量 in 可迭代对象 if 条件}
 
 # 生成器表达式, 惰性
+(表达式 for 变量 in 可迭代对象])
+(表达式 for 变量 in 可迭代对象 if 条件)
 (key: val for 变量 in 可迭代对象)
 (key: val for 变量 in 可迭代对象 if 条件)
 ```
 
-* 推导式里面只能放表达式，不能放 `print`、`break` 这类语句；
+* 推导式里面只能放表达式，不能放 `==print #12AA9C==`、`break` 这类语句；
 * if 条件写在 `in` 后面是过滤；
 * 复杂逻辑不要硬写推导式，可读性优先；
 * `()` 是生成器，要得到元组：`tuple(生成器)`。
