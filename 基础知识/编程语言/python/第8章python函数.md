@@ -90,7 +90,7 @@ add(y=b,x=a)
 
 
 
-# 匿名函数——lambda表达式
+# 匿名函数
 ```python
 #语法
 lambda [arg1 [,arg2,.....argn]]:expression
