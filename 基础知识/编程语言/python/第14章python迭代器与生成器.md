@@ -25,11 +25,7 @@ tags: python
 {key: val for 变量 in 可迭代对象}
 {key: val for 变量 in 可迭代对象 if 条件}
 
-# 生成器表达式, 惰性
-(表达式 for 变量 in 可迭代对象)
-(表达式 for 变量 in 可迭代对象 if 条件)
-(key: val for 变量 in 可迭代对象)
-(key: val for 变量 in 可迭代对象 if 条件)
+
 ```
 
 * 推导式里面只能放表达式，不能放 `==print #12AA9C==`、`break` 这类语句；
@@ -50,9 +46,28 @@ res = [(i,j) for i in range(2) for j in range(3)]
 
 ```
 
+# 生成器
+## 表达式
+```
+# 生成器表达式, 惰性
+(表达式 for 变量 in 可迭代对象)
+(表达式 for 变量 in 可迭代对象 if 条件)
+(key: val for 变量 in 可迭代对象)
+(key: val for 变量 in 可迭代对象 if 条件)
+```
+## 函数
 
 
+```
+def iter_log_files(spaces):
+    for space in spaces:
+        for file_ref in space.files:
+            yield file_ref
 
+for f in iter_log_files(spaces):
+    print(f.path)
+
+```
 
 ------
 
